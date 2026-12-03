@@ -25,9 +25,23 @@ for row in trees_by_row:
                 squares += 1
 
 print(squares)
-# part 2: iterate 0-square_size - 1
-# this offset is:
-# - added to X axis of NE
-# - added to Y axis of NW
-# - subbed from X axis of SE
-# - subbed from Y axis of SW
+
+# part 2, slow but works
+squares = 0
+tree_locs = list(tree_locs)
+used = set()
+
+for i, a in enumerate(tree_locs):
+    for j in range(i + 1, len(tree_locs)):
+        b = tree_locs[j]
+        dy = b[0] - a[0]
+        dx = b[1] - a[1]
+        c = (a[0] + dx, a[1] - dy)
+        d = (b[0] + dx, b[1] - dy)
+        k = tuple(sorted((a, b, c, d)))
+
+        if c in tree_locs and d in tree_locs and k not in used:
+            used.add(k)
+            squares += 1
+
+print(squares)
