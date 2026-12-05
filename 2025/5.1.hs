@@ -15,5 +15,5 @@ main = do
     --        set X.start to Y.end + 1
     --    if Y.start is <= X.end && Y.end >= X.start:
     --        set X.end to Y.start - 1
-    let rangesWithoutOverlap = map (\x -> foldl' (\a e -> ... ) (head x, head $ tail x) ranges) ranges
-    print $ foldl' (\a e -> a + ((head $ tail e) - (head e))) 0 ranges
+    --let rangesWithoutOverlap = map (\x -> foldl' (\a e -> ... ) (head x, head $ tail x) ranges) ranges
+    --print $ foldl' (\a e -> a + ((head $ tail e) - (head e))) 0 ranges
