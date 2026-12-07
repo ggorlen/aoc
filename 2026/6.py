@@ -44,6 +44,27 @@ print(min_id)
 
 # Part 2 -- this is a complete mess, need to properly code it up although I did get the right
 
+'''
+final explanation for how i figured out part 2:
+- running a BFS from each of the given ids finds the nearest wall (node with 3 neighbors)
+- from that, you can scan along the walls and find the corners
+- from the distances to walls you can figure out the top-left corner offsets
+   - TODO clarify exact algorithm, just looking at the chart and analyzing made it obvious,
+          but ideally it'd be coded.
+
+cheapo insight after the fact (untested): could just brute force it: try every offset 0-100 for the top-left corner x and y and see if all 3 coords match. I guess you still need to use some BFSes to find the top-left corner, but you can find the corners and try all 4. more precise algo:
+find the corners by filtering to any nodes with 2 neighbors.
+for 0..100 y:
+  for 0..100 x:
+    for corner of corners:
+      set corner cord as [x,y]
+      for direction in horiz, vertical:
+        iterate along wall to next corner, filling in assuming that direction x+1 or y+1 if horiz/ver
+      then run the '# assuming entire top row is filled in coords' algorithm to fill in the rest of the grid
+      check if all 3 provided reference points match; if so, lookup the missing 4th point and end
+'''
+
+
 # part 2:
 coords = {
     "1": [47, 30],
