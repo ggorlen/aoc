@@ -73,7 +73,7 @@ main = do
         map (\x -> findXmasNeighbors1 x valueAtCoords) $
         map (\((x, y), _) -> (x, y)) grid
 
-    -- 2 incomplete
+    -- 2
     print $ sum $
         map (\x -> findXmasNeighbors2 x valueAtCoords) $
         map (\((x, y), _) -> (x, y)) grid
