@@ -3,6 +3,7 @@
 -- https://hackage.haskell.org/package/containers-0.4.0.0/docs/Data-Map.html
 -- https://github.com/yav/advent_of_code/blob/master/2019/P03.hs
 -- alternate approach, array: https://hackage.haskell.org/package/array-0.5.8.0/docs/Data-Array.html
+-- alternate approach, diagonals: https://hackage.haskell.org/package/universe-base-1.1.4/docs/Data-Universe-Helpers.html#v:diagonal
 
 -- TODO cleanup/generalize
 
@@ -66,6 +67,13 @@ main = do
          zip [0..] $ lines contents
 
     let valueAtCoords = Map.fromList grid
+
+    -- 1
+    print $ sum $
+        map (\x -> findXmasNeighbors1 x valueAtCoords) $
+        map (\((x, y), _) -> (x, y)) grid
+
+    -- 2 incomplete
     print $ sum $
         map (\x -> findXmasNeighbors2 x valueAtCoords) $
         map (\((x, y), _) -> (x, y)) grid
